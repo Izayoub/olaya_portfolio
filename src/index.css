@@ -1,0 +1,266 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 75 18% 95%;
+    --foreground: 75 20% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 75 20% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 75 20% 15%;
+    --primary: 75 28% 33%;
+    --primary-foreground: 75 18% 95%;
+    --secondary: 75 20% 90%;
+    --secondary-foreground: 75 20% 15%;
+    --muted: 75 15% 90%;
+    --muted-foreground: 75 10% 45%;
+    --accent: 75 28% 33%;
+    --accent-foreground: 75 18% 95%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 75 20% 15% / 0.12;
+    --input: 75 5.9% 90%;
+    --ring: 75 28% 33%;
+    --radius: 0.25rem;
+
+    /* Green theme from PDFs */
+    --color-olive: #606B3E;
+    --color-sage: #7A8550;
+    --color-cream: #E8EBD8;
+    --color-light-cream: #F5F7ED;
+    --color-dark: #2D3320;
+    --color-gold: #C9A86A;
+    --color-text: #1A1F12;
+    --color-text-secondary: #5A6348;
+
+    /* Project specific colors */
+    --tresors-primary: #9C6E46;
+    --tresors-secondary: #D5C09F;
+    --tresors-accent: #E79737;
+    --tresors-dark: #80451D;
+
+    --jardine-primary: #606B3E;
+    --jardine-secondary: #E0E6CC;
+    --jardine-accent: #7A8550;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-light-cream);
+    color: var(--color-text);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+  }
+}
+
+@layer components {
+  .font-mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .text-olive {
+    color: var(--color-olive);
+  }
+
+  .bg-olive {
+    background-color: var(--color-olive);
+  }
+
+  .bg-cream {
+    background-color: var(--color-cream);
+  }
+
+  .bg-light-cream {
+    background-color: var(--color-light-cream);
+  }
+
+  .border-olive {
+    border-color: var(--color-olive);
+  }
+
+  .paper-texture {
+    position: relative;
+  }
+
+  .paper-texture::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    z-index: 1;
+  }
+
+  .section-pinned {
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .label-mono {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .cta-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-olive);
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+
+  .cta-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-olive);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+
+  .cta-link:hover {
+    transform: translateY(-2px);
+    color: var(--color-sage);
+  }
+
+  .cta-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .image-card {
+    background: white;
+    border: 1px solid rgba(96, 107, 62, 0.1);
+    box-shadow: 0 8px 24px rgba(45, 51, 32, 0.06);
+    overflow: hidden;
+  }
+
+  .olive-rule {
+    width: 40px;
+    height: 1px;
+    background-color: var(--color-olive);
+  }
+
+  /* Project detail page styles */
+  .project-detail-section {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--color-dark) 0%, #3A4228 100%);
+    color: white;
+  }
+
+  .color-swatch {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .branding-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .branding-grid img {
+    border-radius: 12px;
+    object-fit: cover;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* ─── GPU Acceleration for GSAP animated elements ─── */
+.hero-image,
+.hero-headline,
+.hero-headline span,
+.hero-sub,
+.hero-cta,
+.sw-title,
+.sw-project,
+.project-image,
+.project-text,
+.olive-rule-line,
+.more-project-card,
+.mp-image,
+.mp-text,
+.contact-title,
+.contact-col,
+.profile-hero,
+.profile-section,
+.pd-header,
+.pd-left,
+.pd-right,
+.pd-color,
+.pd-image {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Reduce will-change after animation completes to free GPU memory */
+.animation-done {
+  will-change: auto;
+}
+
+/* ─── Lightbox animations ─── */
+@keyframes lightboxIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes imageSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.93);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
